@@ -371,14 +371,14 @@ function safeFilename(reg, prefix) {
     String(reg || 'vehicle')
       .replace(/[^\w\d-]+/gi, '')
       .slice(0, 32) || 'vehicle'
-  return `${prefix || 'VINUnified-Report'}-${base}.pdf`
+  return `${prefix || 'EpicVin-Pro-Report'}-${base}.pdf`
 }
 
 async function resolveLogoDataUri(cwd) {
   const candidates = [
-    path.join(cwd, 'img2', 'vinunified-logos', 'vinunified-report-logo.png'),
-    path.join(cwd, 'img2', 'vinunified-logos', 'vinunified-logo.png'),
-    path.join(cwd, 'img2', 'vinunified-logos', 'vinunified-logo.svg'),
+    path.join(cwd, 'img2', 'epicvinpro-logos', 'epicvinpro-report-logo.png'),
+    path.join(cwd, 'img2', 'epicvinpro-logos', 'epicvinpro-logo.png'),
+    path.join(cwd, 'img2', 'epicvinpro-logos', 'epicvinpro-logo.svg'),
   ]
   for (const logoPath of candidates) {
     try {
@@ -461,14 +461,14 @@ async function generateReportHandler(req, res) {
 
   if (vehicleCheck) {
     rawTemplate = rawTemplate.replace(
-      /alt=["']VINUnified["']/gi,
+      /alt=["']EpicVin Pro["']/gi,
       'alt="Vehicle Check"'
     )
   }
 
   // Also force-replace any leftover relative logo paths
   rawTemplate = rawTemplate.replace(
-    /src=["'](?:\.\.\/)?(?:img2\/(?:vinunified-logos\/vinunified-logo\.png|vinunified-logos\/vinunified-report-logo\.png))["']/gi,
+    /src=["'](?:\.\.\/)?(?:img2\/(?:epicvinpro-logos\/epicvinpro-logo\.png|epicvinpro-logos\/epicvinpro-report-logo\.png))["']/gi,
     `src="{{LOGO_SRC}}"`
   )
   rawTemplate = rawTemplate.replace(
@@ -515,7 +515,7 @@ async function generateReportHandler(req, res) {
 
     const filename = safeFilename(
       placeholders.REGISTRATION,
-      vehicleCheck ? 'VehicleCheck-Report' : 'VINUnified-Report'
+      vehicleCheck ? 'VehicleCheck-Report' : 'EpicVin-Pro-Report'
     )
     res.setHeader('Content-Type', 'application/pdf')
     res.setHeader(

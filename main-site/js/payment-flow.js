@@ -1,10 +1,10 @@
 (function () {
   'use strict';
 
-  if (window.__vinunifiedPaymentFlowLoaded) return;
-  window.__vinunifiedPaymentFlowLoaded = true;
+  if (window.__epicvinproPaymentFlowLoaded) return;
+  window.__epicvinproPaymentFlowLoaded = true;
 
-  var state = window.__vinunifiedPayment || (window.__vinunifiedPayment = {
+  var state = window.__epicvinproPayment || (window.__epicvinproPayment = {
     currentOrder: null,
     acceptedTerms: false,
     checkoutLoading: false
@@ -75,16 +75,16 @@
       borderTop: '4px solid #2563eb',
       width: '30px',
       height: '30px',
-      animation: 'vinunified-spin 1s linear infinite',
+      animation: 'epicvinpro-spin 1s linear infinite',
       margin: '10px auto'
     }
   };
 
   function injectStyles() {
-    if (document.getElementById('vinunified-payment-styles')) return;
+    if (document.getElementById('epicvinpro-payment-styles')) return;
     var style = document.createElement('style');
-    style.id = 'vinunified-payment-styles';
-    style.textContent = '@keyframes vinunified-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
+    style.id = 'epicvinpro-payment-styles';
+    style.textContent = '@keyframes epicvinpro-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
     document.head.appendChild(style);
   }
 
@@ -99,44 +99,44 @@
   }
 
   function injectModals() {
-    if (getEl('vinunified-checkout-overlay')) return;
+    if (getEl('epicvinpro-checkout-overlay')) return;
 
     var checkoutOverlay = document.createElement('div');
-    checkoutOverlay.id = 'vinunified-checkout-overlay';
+    checkoutOverlay.id = 'epicvinpro-checkout-overlay';
     applyStyles(checkoutOverlay, modalStyles.overlay);
     checkoutOverlay.style.display = 'none';
     checkoutOverlay.setAttribute('aria-hidden', 'true');
     checkoutOverlay.innerHTML =
-      '<div id="vinunified-checkout-modal" class="checkout-modal-dialog" style="background:#fff;border-radius:10px;padding:30px;max-width:500px;width:100%;position:relative;box-shadow:0 5px 30px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto">' +
-      '<button type="button" id="vinunified-checkout-close" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:28px;cursor:pointer;color:#666">&times;</button>' +
+      '<div id="epicvinpro-checkout-modal" class="checkout-modal-dialog" style="background:#fff;border-radius:10px;padding:30px;max-width:500px;width:100%;position:relative;box-shadow:0 5px 30px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto">' +
+      '<button type="button" id="epicvinpro-checkout-close" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:28px;cursor:pointer;color:#666">&times;</button>' +
       '<h3 style="margin-bottom:20px;color:#2563eb;font-size:24px;font-weight:bold">Complete Your Purchase</h3>' +
-      '<div id="vinunified-checkout-summary" style="margin-bottom:20px;padding:15px;background-color:#f3f4f6;border-radius:8px;font-size:14px;color:#4b5563"></div>' +
+      '<div id="epicvinpro-checkout-summary" style="margin-bottom:20px;padding:15px;background-color:#f3f4f6;border-radius:8px;font-size:14px;color:#4b5563"></div>' +
       '<p style="margin-bottom:20px;color:#6b7280;font-size:14px"></p>' +
-      '<p style="margin-bottom:15px;color:#111827;font-size:14px;font-weight:600">I CONFIRM THAT I AM VOLUNTARILY PURCHASING A VEHICLE INSPECTION REPORT FROM VINUNIFIED. THE REPORT WILL BE DELIVERED WITHIN THE STATED TIMEFRAME, AND ONCE DELIVERED, IT IS NON-REFUNDABLE.</p>' +
+      '<p style="margin-bottom:15px;color:#111827;font-size:14px;font-weight:600">I CONFIRM THAT I AM VOLUNTARILY PURCHASING A VEHICLE INSPECTION REPORT FROM EPICVINPRO. THE REPORT WILL BE DELIVERED WITHIN THE STATED TIMEFRAME, AND ONCE DELIVERED, IT IS NON-REFUNDABLE.</p>' +
       '<label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;font-size:14px;color:#374151;cursor:pointer">' +
-      '<input type="checkbox" id="vinunified-terms-checkbox" style="width:18px;height:18px;margin-top:2px">' +
+      '<input type="checkbox" id="epicvinpro-terms-checkbox" style="width:18px;height:18px;margin-top:2px">' +
       '<span>I have read and agree to the purchase confirmation above.</span></label>' +
-      '<div id="vinunified-checkout-buttons"></div>' +
+      '<div id="epicvinpro-checkout-buttons"></div>' +
       '</div>';
 
     var cardOverlay = document.createElement('div');
-    cardOverlay.id = 'vinunified-card-overlay';
+    cardOverlay.id = 'epicvinpro-card-overlay';
     applyStyles(cardOverlay, modalStyles.overlay);
     cardOverlay.style.display = 'none';
     cardOverlay.setAttribute('aria-hidden', 'true');
     cardOverlay.innerHTML =
       '<div style="background:#fff;border-radius:10px;padding:30px;max-width:500px;width:100%;position:relative;box-shadow:0 5px 30px rgba(0,0,0,0.3)">' +
-      '<button type="button" id="vinunified-card-close" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:28px;cursor:pointer;color:#666">&times;</button>' +
+      '<button type="button" id="epicvinpro-card-close" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:28px;cursor:pointer;color:#666">&times;</button>' +
       '<h3 style="margin-bottom:16px;color:#2563eb;font-size:20px;font-weight:bold">Card Payment Unavailable</h3>' +
       '<p style="margin-bottom:20px;color:#4b5563;font-size:14px;line-height:1.6">Our credit/debit card payment server is temporarily down. Kindly pay via bank transfer to get your report faster and save \u00A37.</p>' +
-      '<button type="button" id="vinunified-card-bank-btn" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px">Pay via Bank \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
-      '<button type="button" id="vinunified-card-cancel-btn" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Close</button>' +
+      '<button type="button" id="epicvinpro-card-bank-btn" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px">Pay via Bank \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
+      '<button type="button" id="epicvinpro-card-cancel-btn" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Close</button>' +
       '</div>';
 
     document.body.appendChild(checkoutOverlay);
     document.body.appendChild(cardOverlay);
 
-    var checkoutModal = getEl('vinunified-checkout-modal');
+    var checkoutModal = getEl('epicvinpro-checkout-modal');
     if (checkoutModal) {
       checkoutModal.addEventListener('click', function (e) { e.stopPropagation(); });
     }
@@ -149,21 +149,21 @@
       if (e.target === cardOverlay) closeCardDownModal();
     });
 
-    getEl('vinunified-checkout-close').addEventListener('click', closeCheckoutModal);
-    getEl('vinunified-card-close').addEventListener('click', closeCardDownModal);
-    getEl('vinunified-card-cancel-btn').addEventListener('click', closeCardDownModal);
-    getEl('vinunified-card-bank-btn').addEventListener('click', function () {
+    getEl('epicvinpro-checkout-close').addEventListener('click', closeCheckoutModal);
+    getEl('epicvinpro-card-close').addEventListener('click', closeCardDownModal);
+    getEl('epicvinpro-card-cancel-btn').addEventListener('click', closeCardDownModal);
+    getEl('epicvinpro-card-bank-btn').addEventListener('click', function () {
       closeCardDownModal();
       payViaBank();
     });
-    getEl('vinunified-terms-checkbox').addEventListener('change', function (e) {
+    getEl('epicvinpro-terms-checkbox').addEventListener('change', function (e) {
       state.acceptedTerms = e.target.checked;
       renderCheckoutButtons();
     });
   }
 
   function renderCheckoutSummary() {
-    var summary = getEl('vinunified-checkout-summary');
+    var summary = getEl('epicvinpro-checkout-summary');
     if (!summary || !state.currentOrder) return;
     var idLabel = state.currentOrder.vin ? 'VIN' : 'Plate';
     var idValue = state.currentOrder.vin || state.currentOrder.plate || 'N/A';
@@ -183,13 +183,13 @@
   }
 
   function renderCheckoutButtons() {
-    var container = getEl('vinunified-checkout-buttons');
+    var container = getEl('epicvinpro-checkout-buttons');
     if (!container) return;
 
     if (state.checkoutLoading) {
       container.innerHTML =
         '<div style="text-align:center;margin-top:15px">' +
-        '<div style="border:4px solid rgba(0,0,0,0.1);border-radius:50%;border-top:4px solid #2563eb;width:30px;height:30px;animation:vinunified-spin 1s linear infinite;margin:10px auto"></div>' +
+        '<div style="border:4px solid rgba(0,0,0,0.1);border-radius:50%;border-top:4px solid #2563eb;width:30px;height:30px;animation:epicvinpro-spin 1s linear infinite;margin:10px auto"></div>' +
         '<p>Opening bank payment...</p></div>';
       return;
     }
@@ -199,21 +199,21 @@
     var cursor = disabled ? 'not-allowed' : 'pointer';
 
     container.innerHTML =
-      // '<button type="button" id="vinunified-pay-bank" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Bank (Get \u00A37 discount) \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
-      '<button type="button" id="vinunified-pay-card" style="width:100%;padding:15px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Card \u2014 ' + formatGbpPrice((state.currentOrder && state.currentOrder.tierPriceGbp) || CARD_PRICE_GBP) + '</button>' +
-      '<button type="button" id="vinunified-pay-cancel" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Cancel</button>';
+      // '<button type="button" id="epicvinpro-pay-bank" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Bank (Get \u00A37 discount) \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
+      '<button type="button" id="epicvinpro-pay-card" style="width:100%;padding:15px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Card \u2014 ' + formatGbpPrice((state.currentOrder && state.currentOrder.tierPriceGbp) || CARD_PRICE_GBP) + '</button>' +
+      '<button type="button" id="epicvinpro-pay-cancel" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Cancel</button>';
 
-    // getEl('vinunified-pay-bank').addEventListener('click', function (e) {
+    // getEl('epicvinpro-pay-bank').addEventListener('click', function (e) {
     //   e.preventDefault();
     //   e.stopPropagation();
     //   payViaBank();
     // });
-    getEl('vinunified-pay-card').addEventListener('click', function (e) {
+    getEl('epicvinpro-pay-card').addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       payViaCard();
     });
-    getEl('vinunified-pay-cancel').addEventListener('click', function (e) {
+    getEl('epicvinpro-pay-cancel').addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       closeCheckoutModal();
@@ -221,7 +221,7 @@
   }
 
   function closeCardDownModal() {
-    var overlay = getEl('vinunified-card-overlay');
+    var overlay = getEl('epicvinpro-card-overlay');
     if (overlay) {
       overlay.style.display = 'none';
       overlay.setAttribute('aria-hidden', 'true');
@@ -229,7 +229,7 @@
   }
 
   window.closeCheckoutModal = function () {
-    var overlay = getEl('vinunified-checkout-overlay');
+    var overlay = getEl('epicvinpro-checkout-overlay');
     if (overlay) {
       overlay.style.display = 'none';
       overlay.setAttribute('aria-hidden', 'true');
@@ -237,7 +237,7 @@
     state.checkoutLoading = false;
     state.acceptedTerms = false;
     closeCardDownModal();
-    var checkbox = getEl('vinunified-terms-checkbox');
+    var checkbox = getEl('epicvinpro-terms-checkbox');
     if (checkbox) checkbox.checked = false;
     renderCheckoutButtons();
   };
@@ -247,11 +247,11 @@
     state.currentOrder = orderData;
     state.acceptedTerms = false;
     state.checkoutLoading = false;
-    var checkbox = getEl('vinunified-terms-checkbox');
+    var checkbox = getEl('epicvinpro-terms-checkbox');
     if (checkbox) checkbox.checked = false;
     renderCheckoutSummary();
     renderCheckoutButtons();
-    var checkoutOverlay = getEl('vinunified-checkout-overlay');
+    var checkoutOverlay = getEl('epicvinpro-checkout-overlay');
     checkoutOverlay.style.display = 'flex';
     checkoutOverlay.setAttribute('aria-hidden', 'false');
   };
@@ -303,9 +303,9 @@
     window.location.href = cardUrl;
   };
 
-  window.VINUNIFIED_USE_PAYMENT_MODAL = true;
+  window.EPICVINPRO_USE_PAYMENT_MODAL = true;
 
-  function vinunifiedHandleFormSubmit(form, e) {
+  function epicvinproHandleFormSubmit(form, e) {
     if (e) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -347,15 +347,15 @@
     }
   }
 
-  function bindVinunifiedForms() {
+  function bindEpicVinProForms() {
     var forms = document.querySelectorAll('.find-vin__form--vin, .find-vin__form--plate');
     forms.forEach(function (form) {
       form.setAttribute('action', '#');
-      if (form.dataset.vinunifiedBound === '1') return;
-      form.dataset.vinunifiedBound = '1';
+      if (form.dataset.epicvinproBound === '1') return;
+      form.dataset.epicvinproBound = '1';
       form.addEventListener('submit', function (e) {
-        if (!window.VINUNIFIED_USE_PAYMENT_MODAL) return;
-        vinunifiedHandleFormSubmit(form, e);
+        if (!window.EPICVINPRO_USE_PAYMENT_MODAL) return;
+        epicvinproHandleFormSubmit(form, e);
       }, true);
     });
   }
@@ -364,7 +364,7 @@
     try {
       var nativeAssign = window.location.assign.bind(window.location);
       window.location.assign = function (url) {
-        if (window.VINUNIFIED_USE_PAYMENT_MODAL && typeof url === 'string' && url.indexOf('/checkout/') !== -1) {
+        if (window.EPICVINPRO_USE_PAYMENT_MODAL && typeof url === 'string' && url.indexOf('/checkout/') !== -1) {
           return;
         }
         return nativeAssign(url);
@@ -376,17 +376,17 @@
 
   function initPaymentForms() {
     injectModals();
-    bindVinunifiedForms();
+    bindEpicVinProForms();
   }
 
   injectStyles();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initPaymentForms();
-      setTimeout(bindVinunifiedForms, 100);
+      setTimeout(bindEpicVinProForms, 100);
     });
   } else {
     initPaymentForms();
-    setTimeout(bindVinunifiedForms, 100);
+    setTimeout(bindEpicVinProForms, 100);
   }
 })();

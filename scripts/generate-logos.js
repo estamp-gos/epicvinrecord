@@ -38,7 +38,7 @@ function getShieldSvgSnippet(size = 64) {
     <path d="M50 14 L78 25 C75 38 68 50 50 62 C32 50 25 38 22 25 L50 14 Z" 
           fill="#07152B" opacity="0.9" />
 
-    <!-- Dynamic "V" / Unified Verification Wing -->
+    <!-- Dynamic "V" verification wing -->
     <path d="M30 32 L50 66 L70 32 L61 32 L50 52 L39 32 Z" 
           fill="url(#shieldGrad)" />
 
@@ -79,18 +79,18 @@ function getHorizontalLogoHtml() {
       justify-content: center;
     }
     .brand-title {
-      font-size: 40px;
+      font-size: 33px;
       line-height: 1;
       font-weight: 800;
       letter-spacing: -0.5px;
       display: flex;
       align-items: baseline;
     }
-    .vin-part {
+    .epic-part {
       color: #0070F3;
       font-weight: 900;
     }
-    .unified-part {
+    .vin-part {
       color: #0F172A;
       font-weight: 800;
     }
@@ -119,7 +119,7 @@ function getHorizontalLogoHtml() {
     ${getShieldSvgSnippet(68)}
     <div class="text-box">
       <div class="brand-title">
-        <span class="vin-part">VIN</span><span class="unified-part">Unified</span>
+        <span class="epic-part">Epic</span><span class="vin-part">Vin</span><span class="epic-part">&nbsp;Pro</span>
       </div>
       <div class="badge">
         <span class="badge-dot"></span>Vehicle History &amp; Records
@@ -159,15 +159,15 @@ function getReportHeaderLogoHtml() {
       justify-content: center;
     }
     .brand-title {
-      font-size: 64px;
+      font-size: 56px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: -1px;
     }
-    .vin-part {
+    .epic-part {
       color: #0070F3;
     }
-    .unified-part {
+    .vin-part {
       color: #0F172A;
     }
     .tagline {
@@ -192,7 +192,7 @@ function getReportHeaderLogoHtml() {
     ${getShieldSvgSnippet(140)}
     <div class="text-box">
       <div class="brand-title">
-        <span class="vin-part">VIN</span><span class="unified-part">Unified</span>
+        <span class="epic-part">Epic</span><span class="vin-part">Vin</span><span class="epic-part">&nbsp;Pro</span>
       </div>
       <div class="tagline">Official Vehicle History Report</div>
       <div class="sub-tagline">National NMVTIS &amp; Insurance Records Database</div>
@@ -227,15 +227,15 @@ function getSquareLogoHtml() {
       filter: drop-shadow(0 12px 24px rgba(0, 112, 243, 0.25));
     }
     .brand-title {
-      font-size: 58px;
+      font-size: 50px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: -1px;
     }
-    .vin-part {
+    .epic-part {
       color: #0070F3;
     }
-    .unified-part {
+    .vin-part {
       color: #0F172A;
     }
     .tagline {
@@ -263,10 +263,10 @@ function getSquareLogoHtml() {
     ${getShieldSvgSnippet(190)}
   </div>
   <div class="brand-title">
-    <span class="vin-part">VIN</span><span class="unified-part">Unified</span>
+    <span class="epic-part">Epic</span><span class="vin-part">Vin</span><span class="epic-part">&nbsp;Pro</span>
   </div>
   <div class="tagline">Vehicle History &amp; Records</div>
-  <div class="domain-badge">vinunified.store</div>
+  <div class="domain-badge">epicvinpro.store</div>
 </body>
 </html>`;
 }
@@ -299,7 +299,7 @@ function getAppIconHtml(size) {
 
 // Full Standalone SVG logo file content
 function getFullSvgLogo() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="48" viewBox="0 0 260 48" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="56" viewBox="0 0 320 56" fill="none">
     <defs>
       <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#0066FF" />
@@ -323,9 +323,8 @@ function getFullSvgLogo() {
     </g>
 
     <!-- Typography -->
-    <text x="56" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="900" fill="#0070F3" letter-spacing="-0.5">VIN</text>
-    <text x="108" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Unified</text>
-    <text x="57" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="700" fill="#64748B" letter-spacing="1.8">VEHICLE RECORDS</text>
+    <text x="56" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5"><tspan fill="#0070F3">Epic</tspan><tspan fill="#0F172A">Vin</tspan><tspan fill="#0070F3"> Pro</tspan></text>
+    <text x="57" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="700" fill="#64748B" letter-spacing="1.8">VEHICLE HISTORY &amp; RECORDS</text>
   </svg>`;
 }
 
@@ -360,18 +359,18 @@ async function run() {
   // 1. Horizontal Navbar Logo (320 x 72)
   const navHtml = getHorizontalLogoHtml();
   const navBuf = await renderToBuffer(navHtml, 320, 72, true);
-  saveBuffer(navBuf, path.join(__dirname, '..', 'img2', 'vinunified-logos', 'vinunified-logo.png'));
+  saveBuffer(navBuf, path.join(__dirname, '..', 'img2', 'epicvinpro-logos', 'epicvinpro-logo.png'));
 
   // 2. Report Header Logo (697 x 220)
   const reportHtml = getReportHeaderLogoHtml();
   const reportBuf = await renderToBuffer(reportHtml, 697, 220, true);
-  saveBuffer(reportBuf, path.join(__dirname, '..', 'img2', 'vinunified-logos', 'vinunified-report-logo.png'));
+  saveBuffer(reportBuf, path.join(__dirname, '..', 'img2', 'epicvinpro-logos', 'epicvinpro-report-logo.png'));
 
   // 3. Square Logo / OG Image (600 x 600)
   const squareHtml = getSquareLogoHtml();
   const squareBuf = await renderToBuffer(squareHtml, 600, 600, false);
   saveBuffer(squareBuf, path.join(__dirname, '..', 'img', 'logo-record.png'));
-  saveBuffer(squareBuf, path.join(__dirname, '..', 'img2', 'vinunified-logos', 'vinunified-square.png'));
+  saveBuffer(squareBuf, path.join(__dirname, '..', 'img2', 'epicvinpro-logos', 'epicvinpro-square.png'));
 
   // 4. Favicons / App Icons
   const iconSizes = [64, 128, 152, 167, 180, 192];
@@ -383,7 +382,7 @@ async function run() {
 
   // 5. Standalone SVGs
   const svgContent = getFullSvgLogo();
-  fs.writeFileSync(path.join(__dirname, '..', 'img2', 'vinunified-logos', 'vinunified-logo.svg'), svgContent, 'utf8');
+  fs.writeFileSync(path.join(__dirname, '..', 'img2', 'epicvinpro-logos', 'epicvinpro-logo.svg'), svgContent, 'utf8');
   console.log('Generated standalone SVGs.');
 
   await browser.close();

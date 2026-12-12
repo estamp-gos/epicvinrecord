@@ -2,8 +2,8 @@
   'use strict';
 
   function getApiBase() {
-    if (typeof window.VINUNIFIED_REPORT_API_BASE === 'string') {
-      return window.VINUNIFIED_REPORT_API_BASE.replace(/\/$/, '');
+    if (typeof window.EPICVINPRO_REPORT_API_BASE === 'string') {
+      return window.EPICVINPRO_REPORT_API_BASE.replace(/\/$/, '');
     }
     var origin = window.location.origin || '';
     var port = window.location.port || '';

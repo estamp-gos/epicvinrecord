@@ -3,7 +3,7 @@ const path = require('path')
 const nodemailer = require('nodemailer')
 
 const DEFAULT_NOTIFY_TO = 'epicvinrecordreport@gmail.com'
-const LOGO_CID = 'vinunifiedlogo'
+const LOGO_CID = 'epicvinprologo'
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -17,7 +17,7 @@ function escapeHtml(value) {
 function resolveLogoPath() {
   const cwd = path.join(__dirname, '..')
   const candidates = [
-    path.join(cwd, 'img2', 'vinunified-logos', 'vinunified-logo.png')
+    path.join(cwd, 'img2', 'epicvinpro-logos', 'epicvinpro-logo.png')
   ]
   for (const logoPath of candidates) {
     try {
@@ -58,8 +58,8 @@ function buildPdfDownloadEmailHtml(details) {
   const showLogo = !!details.includeLogo
 
   const logoBlock = showLogo
-    ? '<img src="cid:' + LOGO_CID + '" alt="VINUnified" height="40" style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;height:40px;width:auto;max-height:40px;max-width:240px;" />'
-    : '<div style="font-size:18px;font-weight:800;letter-spacing:0.3px;color:#00386c;line-height:58px;">VINUnified</div>'
+    ? '<img src="cid:' + LOGO_CID + '" alt="EpicVin Pro" height="40" style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;height:40px;width:auto;max-height:40px;max-width:240px;" />'
+    : '<div style="font-size:18px;font-weight:800;letter-spacing:0.3px;color:#00386c;line-height:58px;">EpicVin Pro</div>'
 
   return (
     '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -102,8 +102,8 @@ function buildPdfDownloadEmailHtml(details) {
     '</td></tr>' +
 
     '<tr><td style="background:#00386c;padding:16px 28px;text-align:center;">' +
-    '<div style="font-size:12px;color:#c5daf0;">© VINUnified</div>' +
-    '<a href="https://vinunified.store" style="display:inline-block;margin-top:6px;font-size:12px;color:#ffffff;text-decoration:none;">vinunified.store</a>' +
+    '<div style="font-size:12px;color:#c5daf0;">© EpicVin Pro</div>' +
+    '<a href="https://epicvinpro.store" style="display:inline-block;margin-top:6px;font-size:12px;color:#ffffff;text-decoration:none;">epicvinpro.store</a>' +
     '</td></tr>' +
 
     '</table>' +
@@ -170,7 +170,7 @@ async function notifyDownloadHandler(req, res) {
     const logoPath = resolveLogoPath()
 
     const mail = {
-      from: `"VINUnified" <${fromUser}>`,
+      from: `"EpicVin Pro" <${fromUser}>`,
       to: notifyTo,
       replyTo: customerEmail || undefined,
       subject: 'PDF Downloaded — ' + vinPlate,
@@ -189,7 +189,7 @@ async function notifyDownloadHandler(req, res) {
     if (logoPath) {
       mail.attachments = [
         {
-          filename: 'vinunified-logo.png',
+          filename: 'epicvinpro-logo.png',
           path: logoPath,
           cid: LOGO_CID
         }

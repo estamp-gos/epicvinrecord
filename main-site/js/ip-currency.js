@@ -1,5 +1,5 @@
 /**
- * IP-based currency display for VINUnified.
+ * IP-based currency display for EpicVin Pro.
  * - United Kingdom (GB) → GBP (£)
  * - Europe → EUR (€)
  * - United States / Canada / Americas USD zone → USD ($)

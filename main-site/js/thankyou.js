@@ -4,11 +4,11 @@
   /**
    * Prefer same-origin /api when served by `npm start` (Express on :3001).
    * If the page is opened via Live Server / static host / file://, call the
-   * report API on localhost:3001 explicitly (override with VINUNIFIED_REPORT_API_BASE).
+   * report API on localhost:3001 explicitly (override with EPICVINPRO_REPORT_API_BASE).
    */
   function getApiBase() {
-    if (typeof window.VINUNIFIED_REPORT_API_BASE === 'string') {
-      return window.VINUNIFIED_REPORT_API_BASE.replace(/\/$/, '');
+    if (typeof window.EPICVINPRO_REPORT_API_BASE === 'string') {
+      return window.EPICVINPRO_REPORT_API_BASE.replace(/\/$/, '');
     }
     var origin = window.location.origin || '';
     var port = window.location.port || '';
@@ -157,7 +157,7 @@
       String(registration || 'vehicle')
         .replace(/[^\w\d-]+/gi, '')
         .slice(0, 32) || 'vehicle';
-    a.download = 'VINUnified-Report-' + safeId + '.pdf';
+    a.download = 'EpicVin-Pro-Report-' + safeId + '.pdf';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
