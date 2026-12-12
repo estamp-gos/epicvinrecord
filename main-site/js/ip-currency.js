@@ -12,8 +12,8 @@
  *   localStorage.setItem('__mockCountry','GB'); location.reload();
  */
 (function () {
-  var BASE_GBP = typeof CARD_PRICE_GBP === 'number' ? CARD_PRICE_GBP : 55;
-  var BANK_GBP = typeof BANK_PRICE_GBP === 'number' ? BANK_PRICE_GBP : 52.99;
+  var BASE_GBP = typeof CARD_PRICE_GBP === 'number' ? CARD_PRICE_GBP : 44;
+  var BANK_GBP = typeof BANK_PRICE_GBP === 'number' ? BANK_PRICE_GBP : 44;
 
   var GEO_APIS = [
     'https://ipapi.co/json/',
@@ -175,9 +175,9 @@
   }
 
   function labelForOption(el, amountGbp) {
-    var name = (el.getAttribute('data-plan-name') || el.value || 'Basic').trim();
+    var name = (el.getAttribute('data-plan-name') || el.value || 'Premium').trim();
     if (/^basic$/i.test(name) || !el.getAttribute('data-plan-name')) {
-      name = 'Basic';
+      name = 'Premium';
     }
     return name + ' \u2014 ' + formatCompact(amountGbp);
   }
@@ -210,11 +210,11 @@
       ));
     });
 
-    document.querySelectorAll('select[name="report_type"] option, select option[value="basic"]').forEach(function (opt) {
+    document.querySelectorAll('select[name="report_type"] option, select option[value="premium"]').forEach(function (opt) {
       if (opt.hasAttribute('data-price-gbp') || opt.hasAttribute('data-fixed-gbp')) return;
       if (/£|€|\$|\d+\.\d{2}/.test(opt.textContent || '')) {
         opt.setAttribute('data-price-gbp', String(BASE_GBP));
-        opt.setAttribute('data-plan-name', 'Basic');
+        opt.setAttribute('data-plan-name', 'Premium');
         opt.textContent = labelForOption(opt, BASE_GBP);
         opt.setAttribute('data-displayed-currency', state.currency);
       }

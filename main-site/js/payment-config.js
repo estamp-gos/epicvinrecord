@@ -1,19 +1,16 @@
-/** Card / Freemius checkout payment configuration */
+/** Wise checkout payment configuration — single Premium report option. */
 
-var BASIC_PRICE_GBP = 25;
-var PREMIUM_PRICE_GBP = 55;
+var PREMIUM_PRICE_GBP = 44;
 var CARD_PRICE_GBP = PREMIUM_PRICE_GBP;
-/** Gumroad checkout for the Premium (£55) report option. */
-var GUMROAD_PREMIUM_URL = 'https://rmotoflare.gumroad.com/l/mkyvi?wanted=true&clear=true';
-/** Freemius checkout — after payment redirects to /thank-you/ (set in Freemius dashboard). */
-var FREEMIUS_CHECKOUT_URL = 'https://checkout.freemius.com/product/27824/plan/61097/licenses/1/currency/gbp/';
-/** Legacy aliases so older cached payment-flow builds still open Freemius. */
-var STRIPE_CARD_URL = FREEMIUS_CHECKOUT_URL;
-var PAYPAL_CARD_URL = FREEMIUS_CHECKOUT_URL;
-var BANK_PRICE_GBP = 52.99;
-var BANK_DISCOUNT_GBP = 7;
-
-var WISE_BANK_URL = 'https://wise.com/pay/r/3z3m7dxtCGb6A6g';
+/** Wise payment link for the Premium (£44) report. */
+var WISE_CHECKOUT_URL = 'https://wise.com/pay/r/9g9oOuR_9NZFZ_Y';
+var WISE_BANK_URL = WISE_CHECKOUT_URL;
+/** Legacy aliases so older cached payment-flow builds still open checkout. */
+var FREEMIUS_CHECKOUT_URL = WISE_CHECKOUT_URL;
+var STRIPE_CARD_URL = WISE_CHECKOUT_URL;
+var PAYPAL_CARD_URL = WISE_CHECKOUT_URL;
+var BANK_PRICE_GBP = PREMIUM_PRICE_GBP;
+var BANK_DISCOUNT_GBP = 0;
 
 var PROOF_EMAIL_TO = 'rmoto7817@gmail.com';
 var SUPPORT_EMAIL = 'car.check.store@gmail.com';
@@ -50,7 +47,7 @@ function formatGbpPrice(amount) {
 }
 
 function tierPriceGbp(tier) {
-  return tier === 'premium' ? PREMIUM_PRICE_GBP : BASIC_PRICE_GBP;
+  return PREMIUM_PRICE_GBP;
 }
 
 function getActiveCurrency(tier) {
@@ -90,7 +87,7 @@ function buildUploadProofUrl() {
   return 'upload-proof/index.html';
 }
 
-/** Thank-you / PDF download page (Freemius success redirect target). */
+/** Thank-you / PDF download page. */
 function buildThankYouUrl() {
   var path = window.location.pathname.replace(/\\/g, '/');
   var subPages = [
@@ -110,19 +107,19 @@ function buildThankYouUrl() {
 }
 
 function buildVinReport(vin, plate, email, vehicleType, carModel, year, vehicleCategory) {
-  var tier = vehicleType === 'premium' ? 'premium' : 'basic';
+  var tier = 'premium';
   var active = getActiveCurrency(tier);
   return {
     vin: vin || '',
     plate: plate || '',
     email: email || '',
-    vehicleType: vehicleType || 'basic',
+    vehicleType: vehicleType || 'premium',
     vehicleCategory: vehicleCategory || '',
     carModel: carModel || '',
     vehicleModel: carModel || '',
     year: year || '',
     tier: tier,
-    tierName: tier === 'premium' ? 'Premium' : 'Basic',
+    tierName: 'Premium',
     tierPrice: active.tierPrice,
     tierPriceGbp: tierPriceGbp(tier),
     currency: active.currency,
