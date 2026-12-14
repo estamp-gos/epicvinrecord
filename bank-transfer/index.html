@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay via Bank Transfer — EpicVin Pro</title>
+<meta name="description" content="Pay via bank transfer to get £5 discount on your vehicle history report.">
+<link rel="icon" type="image/png" href="../img/ico/192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0e0f0c; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  .band { background: #d7e0f5; padding: 28px 24px 120px; }
+  .brand { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 44px; height: 44px; border: 1.5px solid #9db1d8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; background: rgba(255,255,255,.35); flex: none; }
+  .brand h1 { font-size: 19px; font-weight: 700; }
+  main { flex: 1; width: 100%; max-width: 520px; margin: -92px auto 0; padding: 0 16px 40px; }
+  .card { background: #f4f6fb; border: 1px solid #e3e7f0; border-radius: 24px 24px 0 0; padding: 26px 28px 54px; position: relative; }
+  .discount-heading { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 16px; color: #0e0f0c; }
+  .discount-heading .save { background: #9fe870; border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+  .request-label { font-size: 14px; color: #333; }
+  .amount { font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 2px 0 4px; }
+  .was { font-size: 15px; color: #5b6157; }
+  .was s { color: #8a9085; }
+  .desc { font-size: 15px; color: #454a42; margin-top: 6px; }
+  .card .avatar { position: absolute; top: 64px; right: 28px; width: 72px; height: 72px; font-size: 24px; border-color: #c9d2e6; background: #eef1f9; }
+  .panel { background: #fff; border: 1px solid #e6e6e2; border-radius: 24px; margin-top: -34px; position: relative; padding: 22px 22px 26px; box-shadow: 0 10px 34px rgba(20,30,60,.08); }
+  .back { width: 42px; height: 42px; border-radius: 50%; border: none; background: #eef0ea; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #0e0f0c; text-decoration: none; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 18px; }
+  .panel-head h2 { font-size: 23px; font-weight: 800; letter-spacing: -.3px; }
+  .copy-all { border: none; background: #9fe870; color: #0e0f0c; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 8px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; flex: none; }
+  .copy-all:hover { background: #8ede5c; }
+  .details { background: #f2f4ef; border-radius: 18px; padding: 8px 22px; }
+  .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 15px 0; }
+  .row + .row { border-top: 1px solid #e7eae2; }
+  .row .label { font-size: 13.5px; color: #5b6157; margin-bottom: 3px; }
+  .row .value { font-size: 16.5px; font-weight: 700; word-break: break-word; }
+  .row .hint { font-size: 12.5px; color: #6d7268; margin-top: 3px; font-weight: 400; }
+  .copy-btn { border: none; background: transparent; cursor: pointer; padding: 6px; border-radius: 8px; flex: none; color: #163300; }
+  .copy-btn:hover { background: #e4ead9; }
+  .copy-btn svg, .copy-all svg { display: block; }
+  .note { margin-top: 18px; font-size: 14px; color: #454a42; line-height: 1.55; }
+  .note a { color: #163300; font-weight: 700; }
+  footer { max-width: 1100px; width: 100%; margin: 0 auto; padding: 18px 24px 26px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: #6d7268; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(16px); background: #0e0f0c; color: #fff; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 480px) {
+    .amount { font-size: 38px; }
+    .card .avatar { width: 58px; height: 58px; font-size: 19px; top: 70px; right: 20px; }
+    .discount-heading { font-size: 19px; padding-right: 64px; }
+  }
+</style>
+</head>
+<body>
+  <div class="band">
+    <div class="brand">
+      <div class="avatar" aria-hidden="true">PL</div>
+      <h1>Prime London Inspections Ltd</h1>
+    </div>
+  </div>
+
+  <main>
+    <section class="card">
+      <h2 class="discount-heading">Pay via bank transfer to get <span class="save">£5 discount</span></h2>
+      <p class="request-label">Request for</p>
+      <p class="amount">50.00 GBP</p>
+      <p class="was"><s>55.00 GBP</s> &middot; you save £5.00</p>
+      <p class="desc">Digital inspection report</p>
+      <div class="avatar" aria-hidden="true">PL</div>
+    </section>
+
+    <section class="panel">
+      <a class="back" href="../" aria-label="Back to home">&#8592;</a>
+      <div class="panel-head">
+        <h2>Pay by bank transfer</h2>
+        <button type="button" class="copy-all" id="copy-all">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy all
+        </button>
+      </div>
+
+      <div class="details" id="details">
+        <div class="row">
+          <div><p class="label">Reference</p><p class="value" data-copy="821055">821055</p></div>
+          <button type="button" class="copy-btn" data-copy-target="821055" aria-label="Copy reference"></button>
+        </div>
+        <div class="row">
+          <div><p class="label">Name</p><p class="value" data-copy="Prime London Inspections Ltd">Prime London Inspections Ltd</p></div>
+          <button type="button" class="copy-btn" data-copy-target="Prime London Inspections Ltd" aria-label="Copy name"></button>
+        </div>
+        <div class="row">
+          <div><p class="label">Account number</p><p class="value" data-copy="90620831">90620831</p></div>
+          <button type="button" class="copy-btn" data-copy-target="90620831" aria-label="Copy account number"></button>
+        </div>
+        <div class="row">
+          <div><p class="label">Sort code</p><p class="value" data-copy="60-84-64">60-84-64</p></div>
+          <button type="button" class="copy-btn" data-copy-target="60-84-64" aria-label="Copy sort code"></button>
+        </div>
+        <div class="row">
+          <div><p class="label">IBAN</p><p class="value" data-copy="GB50 TRWI 6084 6490 6208 31">GB50 TRWI 6084 6490 6208 31</p></div>
+          <button type="button" class="copy-btn" data-copy-target="GB50 TRWI 6084 6490 6208 31" aria-label="Copy IBAN"></button>
+        </div>
+        <div class="row">
+          <div>
+            <p class="label">Swift/BIC</p>
+            <p class="value" data-copy="TRWIGB2LXXX">TRWIGB2LXXX</p>
+            <p class="hint">Use when sending money from outside the UK</p>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="TRWIGB2LXXX" aria-label="Copy Swift/BIC"></button>
+        </div>
+        <div class="row">
+          <div>
+            <p class="label">Bank name and address</p>
+            <p class="value" data-copy="Wise Payments Limited, Worship Square, 65 Clifton Street, London, EC2A 4JE, United Kingdom">Wise Payments Limited, Worship Square, 65 Clifton Street, London, EC2A 4JE, United Kingdom</p>
+            <p class="hint">Some banks may need this.</p>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="Wise Payments Limited, Worship Square, 65 Clifton Street, London, EC2A 4JE, United Kingdom" aria-label="Copy bank name and address"></button>
+        </div>
+      </div>
+
+      <p class="note">Please use the reference above when making your transfer so we can match your payment. After paying, <a href="../upload-proof/">upload your payment proof</a> and we will send your report.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Powered by Wise &middot; Trusted globally with 18.9m customers</span>
+    <span>All rights reserved. <a href="../privacy.html" style="color:inherit">Privacy policy</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+(function () {
+  var ICON = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var CHECK = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f7d00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); resolve(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.innerHTML = ICON;
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy-target')).then(function () {
+        btn.innerHTML = CHECK;
+        showToast('Copied');
+        setTimeout(function () { btn.innerHTML = ICON; }, 1600);
+      }).catch(function () { showToast('Copy failed — please copy manually'); });
+    });
+  });
+
+  document.getElementById('copy-all').addEventListener('click', function () {
+    var lines = ['Amount: 50.00 GBP'];
+    document.querySelectorAll('#details .row').forEach(function (row) {
+      var label = row.querySelector('.label').textContent.trim();
+      var value = row.querySelector('.value').getAttribute('data-copy');
+      lines.push(label + ': ' + value);
+    });
+    copyText(lines.join('\n')).then(function () {
+      showToast('All details copied');
+    }).catch(function () { showToast('Copy failed — please copy manually'); });
+  });
+})();
+</script>
+</body>
+</html>

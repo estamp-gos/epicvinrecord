@@ -199,15 +199,15 @@
     var cursor = disabled ? 'not-allowed' : 'pointer';
 
     container.innerHTML =
-      // '<button type="button" id="epicvinpro-pay-bank" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Bank (Get \u00A37 discount) \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
+      '<button type="button" id="epicvinpro-pay-bank" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Bank Transfer (Get \u00A35 discount) \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
       '<button type="button" id="epicvinpro-pay-card" style="width:100%;padding:15px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Wise \u2014 ' + formatGbpPrice((state.currentOrder && state.currentOrder.tierPriceGbp) || CARD_PRICE_GBP) + '</button>' +
       '<button type="button" id="epicvinpro-pay-cancel" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Cancel</button>';
 
-    // getEl('epicvinpro-pay-bank').addEventListener('click', function (e) {
-    //   e.preventDefault();
-    //   e.stopPropagation();
-    //   payViaBank();
-    // });
+    getEl('epicvinpro-pay-bank').addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      payViaBank();
+    });
     getEl('epicvinpro-pay-card').addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -270,8 +270,7 @@
         currencySymbol: (window.__epicCurrency && window.__epicCurrency.symbol) || '\u00A3'
       })));
     } catch (e) { /* continue */ }
-    window.open(WISE_BANK_URL, '_blank', 'noopener,noreferrer');
-    window.location.href = buildUploadProofUrl();
+    window.location.href = '/bank-transfer/';
   };
 
   window.payViaCard = function () {
