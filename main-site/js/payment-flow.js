@@ -287,7 +287,7 @@
         currencySymbol: (window.__epicCurrency && window.__epicCurrency.symbol) || '\u00A3'
       })));
     } catch (e) { /* continue */ }
-    // Premium (£44) checks out on Wise.
+    // Premium (£55) checks out on Wise.
     window.location.href =
       (typeof WISE_CHECKOUT_URL === 'string' && WISE_CHECKOUT_URL) || 'https://wise.com/pay/r/9g9oOuR_9NZFZ_Y';
   };

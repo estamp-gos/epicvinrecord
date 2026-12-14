@@ -1,8 +1,8 @@
 /** Wise checkout payment configuration — single Premium report option. */
 
-var PREMIUM_PRICE_GBP = 44;
+var PREMIUM_PRICE_GBP = 55;
 var CARD_PRICE_GBP = PREMIUM_PRICE_GBP;
-/** Wise payment link for the Premium (£44) report. */
+/** Wise payment link for the Premium (£55) report. */
 var WISE_CHECKOUT_URL = 'https://wise.com/pay/r/9g9oOuR_9NZFZ_Y';
 var WISE_BANK_URL = WISE_CHECKOUT_URL;
 /** Legacy aliases so older cached payment-flow builds still open checkout. */
