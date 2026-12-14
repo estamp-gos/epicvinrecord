@@ -8,12 +8,13 @@ const { notifyDownloadHandler } = require('./notify-download')
 const { sendReminderHandler } = require('./send-reminder')
 const { sendPaymentSuccessHandler } = require('./send-payment-success')
 const { sendRefundRequestHandler } = require('./send-refund-request')
+const { uploadProofHandler } = require('./upload-proof')
 
 const app = express()
 const PORT = Number(process.env.PORT) || 3001
 const ROOT = path.join(__dirname, '..')
 
-app.use(express.json({ limit: '2mb' }))
+app.use(express.json({ limit: '8mb' }))
 
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -29,6 +30,7 @@ app.post('/api/notify-download', notifyDownloadHandler)
 app.post('/api/send-reminder', sendReminderHandler)
 app.post('/api/send-payment-success', sendPaymentSuccessHandler)
 app.post('/api/send-refund-request', sendRefundRequestHandler)
+app.post('/api/upload-proof', uploadProofHandler)
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'epicvinpro-report-api' })

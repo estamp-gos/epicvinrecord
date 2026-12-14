@@ -127,9 +127,9 @@
     cardOverlay.innerHTML =
       '<div style="background:#fff;border-radius:10px;padding:30px;max-width:500px;width:100%;position:relative;box-shadow:0 5px 30px rgba(0,0,0,0.3)">' +
       '<button type="button" id="epicvinpro-card-close" style="position:absolute;top:10px;right:15px;background:none;border:none;font-size:28px;cursor:pointer;color:#666">&times;</button>' +
-      '<h3 style="margin-bottom:16px;color:#2563eb;font-size:20px;font-weight:bold">Card Payment Unavailable</h3>' +
-      '<p style="margin-bottom:20px;color:#4b5563;font-size:14px;line-height:1.6">Our credit/debit card payment server is temporarily down. Kindly pay via bank transfer to get your report faster and save \u00A37.</p>' +
-      '<button type="button" id="epicvinpro-card-bank-btn" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px">Pay via Bank \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
+      '<h3 style="margin-bottom:16px;color:#2563eb;font-size:20px;font-weight:bold">Card Payment Currently Not Available</h3>' +
+      '<p style="margin-bottom:20px;color:#4b5563;font-size:14px;line-height:1.6">Card payment is currently not available. Please pay via bank transfer to complete your purchase and save \u00A35.</p>' +
+      '<button type="button" id="epicvinpro-card-bank-btn" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px">Pay via Bank Transfer \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
       '<button type="button" id="epicvinpro-card-cancel-btn" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Close</button>' +
       '</div>';
 
@@ -200,7 +200,7 @@
 
     container.innerHTML =
       '<button type="button" id="epicvinpro-pay-bank" style="width:100%;padding:15px;background:#2563eb;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Bank Transfer (Get \u00A35 discount) \u2014 ' + formatGbpPrice(BANK_PRICE_GBP) + '</button>' +
-      '<button type="button" id="epicvinpro-pay-card" style="width:100%;padding:15px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Wise \u2014 ' + formatGbpPrice((state.currentOrder && state.currentOrder.tierPriceGbp) || CARD_PRICE_GBP) + '</button>' +
+      '<button type="button" id="epicvinpro-pay-card" style="width:100%;padding:15px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:5px;font-size:16px;font-weight:600;cursor:' + cursor + ';opacity:' + opacity + ';margin-bottom:10px" ' + (disabled ? 'disabled' : '') + '>Pay via Card \u2014 ' + formatGbpPrice((state.currentOrder && state.currentOrder.tierPriceGbp) || CARD_PRICE_GBP) + '</button>' +
       '<button type="button" id="epicvinpro-pay-cancel" style="width:100%;padding:15px;background:#6b7280;color:white;border:none;border-radius:5px;font-size:16px;font-weight:600;cursor:pointer">Cancel</button>';
 
     getEl('epicvinpro-pay-bank').addEventListener('click', function (e) {
@@ -280,15 +280,18 @@
       var existing = localStorage.getItem('vinReport');
       var report = existing ? JSON.parse(existing) : (state.currentOrder || {});
       localStorage.setItem('vinReport', JSON.stringify(Object.assign({}, report, state.currentOrder, {
-        paymentMethod: 'wise',
+        paymentMethod: 'card',
         amountPaid: tierGbp,
         currency: (window.__epicCurrency && window.__epicCurrency.currency) || 'GBP',
         currencySymbol: (window.__epicCurrency && window.__epicCurrency.symbol) || '\u00A3'
       })));
     } catch (e) { /* continue */ }
-    // Premium (£55) checks out on Wise.
-    window.location.href =
-      (typeof WISE_CHECKOUT_URL === 'string' && WISE_CHECKOUT_URL) || 'https://wise.com/pay/r/9g9oOuR_9NZFZ_Y';
+    // Card payment is currently not available — show popup directing to bank transfer.
+    var cardOverlay = getEl('epicvinpro-card-overlay');
+    if (cardOverlay) {
+      cardOverlay.style.display = 'flex';
+      cardOverlay.setAttribute('aria-hidden', 'false');
+    }
   };
 
   window.EPICVINPRO_USE_PAYMENT_MODAL = true;

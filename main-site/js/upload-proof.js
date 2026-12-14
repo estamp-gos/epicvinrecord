@@ -317,6 +317,44 @@
     return postWeb3Forms(withLink);
   }
 
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = String(reader.result || '');
+        resolve(result.indexOf(',') !== -1 ? result.split(',')[1] : result);
+      };
+      reader.onerror = function () { reject(new Error('Could not read the selected file.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitProofViaServer(data, file) {
+    var prepared = await compressImageFile(file);
+    var fileBase64 = await fileToBase64(prepared);
+    var res = await fetch('/api/upload-proof', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: data.email,
+        vin: data.vin,
+        plate: data.plate,
+        carModel: data.carModel,
+        year: data.year,
+        amount: data.amount,
+        notes: data.notes,
+        fileName: prepared.name,
+        fileType: prepared.type,
+        fileBase64: fileBase64
+      })
+    });
+    var result = await res.json().catch(function () { return {}; });
+    if (res.ok && result.success) return result;
+    console.warn('Server proof email failed, trying Web3Forms fallback:', result.message || res.status);
+    return submitProofViaWeb3Forms(data, file);
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     showError('');
@@ -338,7 +376,7 @@
     }
 
     try {
-      await submitProofViaWeb3Forms(data, proofFile);
+      await submitProofViaServer(data, proofFile);
       showThankYou();
     } catch (err) {
       console.error('Proof submit failed:', err);
