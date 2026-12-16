@@ -13,7 +13,6 @@
  */
 (function () {
   var BASE_GBP = typeof CARD_PRICE_GBP === 'number' ? CARD_PRICE_GBP : 55;
-  var BANK_GBP = typeof BANK_PRICE_GBP === 'number' ? BANK_PRICE_GBP : 55;
 
   var GEO_APIS = [
     'https://ipapi.co/json/',
@@ -223,7 +222,6 @@
 
   function syncPaymentConfig() {
     var displayAmount = Number((BASE_GBP * state.rateFromGbp).toFixed(2));
-    var bankDisplay = Number((BANK_GBP * state.rateFromGbp).toFixed(2));
 
     window.__epicCurrency = {
       country: state.country,
@@ -232,9 +230,7 @@
       locale: state.locale,
       rateFromGbp: state.rateFromGbp,
       cardPrice: displayAmount,
-      bankPrice: bankDisplay,
       cardPriceGbp: BASE_GBP,
-      bankPriceGbp: BANK_GBP,
       format: formatCompact,
       ready: true
     };

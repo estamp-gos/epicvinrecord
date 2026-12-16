@@ -1,39 +1,17 @@
-/** Wise checkout payment configuration — single Premium report option. */
+/** Freemius checkout payment configuration — single Premium report option. */
 
 var PREMIUM_PRICE_GBP = 55;
 var CARD_PRICE_GBP = PREMIUM_PRICE_GBP;
-/** Wise payment link for the Premium (£55) report. */
-var WISE_CHECKOUT_URL = 'https://wise.com/pay/r/9g9oOuR_9NZFZ_Y';
-var WISE_BANK_URL = WISE_CHECKOUT_URL;
+/** Freemius checkout link for the Premium (£55) report. */
+var FREEMIUS_CHECKOUT_URL = 'https://checkout.freemius.com/product/49351/plan/87153/';
 /** Legacy aliases so older cached payment-flow builds still open checkout. */
-var FREEMIUS_CHECKOUT_URL = WISE_CHECKOUT_URL;
-var STRIPE_CARD_URL = WISE_CHECKOUT_URL;
-var PAYPAL_CARD_URL = WISE_CHECKOUT_URL;
-var BANK_DISCOUNT_GBP = 5;
-var BANK_PRICE_GBP = PREMIUM_PRICE_GBP - BANK_DISCOUNT_GBP;
-
-var PROOF_EMAIL_TO = 'rmoto7817@gmail.com';
+var STRIPE_CARD_URL = FREEMIUS_CHECKOUT_URL;
+var PAYPAL_CARD_URL = FREEMIUS_CHECKOUT_URL;
 var SUPPORT_EMAIL = 'car.check.store@gmail.com';
 
-var UPLOAD_PROOF_PATH = 'upload-proof/index.html';
-
-var MAX_PROOF_FILE_BYTES = 4 * 1024 * 1024;
 
 /** VIN search form emails → car.check.store@gmail.com */
 var WEB3FORMS_ACCESS_KEY = 'b396a128-42aa-46b7-8925-4cbd91f02d4e';
-
-/**
- * Payment proof (screenshot) emails → rmoto7817@gmail.com
- * Free Web3Forms sends ONLY to the email used when creating this key.
- * 1. Open https://web3forms.com
- * 2. Enter rmoto7817@gmail.com → Get Access Key (check inbox/spam)
- * 3. Paste the new key below (do NOT reuse the car.check key)
- */
-var PROOF_WEB3FORMS_ACCESS_KEY = 'ed2eccaf-228f-4d68-96ee-936f838f755a';
-
-/** Optional Cloudflare Worker (deploy wrangler.toml first). Web3Forms is primary. */
-var PROOF_UPLOAD_API = 'https://epicvinrecord.rmoto7817.workers.dev/upload-proof';
-var USE_WORKER_FOR_PROOF = false;
 
 function formatGbpPrice(amount) {
   if (window.__epicCurrency && typeof window.__epicCurrency.format === 'function') {
@@ -71,22 +49,6 @@ function getActiveCurrency(tier) {
   };
 }
 
-function buildUploadProofUrl() {
-  var path = window.location.pathname.replace(/\\/g, '/');
-  var subPages = [
-    '/price/',
-    '/vin-decoder/',
-    '/license-plate-lookup/',
-    '/sample-vehicle-history-report/'
-  ];
-  for (var i = 0; i < subPages.length; i++) {
-    if (path.indexOf(subPages[i]) !== -1) {
-      return '../upload-proof/index.html';
-    }
-  }
-  return 'upload-proof/index.html';
-}
-
 /** Thank-you / PDF download page. */
 function buildThankYouUrl() {
   var path = window.location.pathname.replace(/\\/g, '/');
@@ -95,7 +57,6 @@ function buildThankYouUrl() {
     '/vin-decoder/',
     '/license-plate-lookup/',
     '/sample-vehicle-history-report/',
-    '/upload-proof/',
     '/thank-you/'
   ];
   for (var i = 0; i < subPages.length; i++) {
