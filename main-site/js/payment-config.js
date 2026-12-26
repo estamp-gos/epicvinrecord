@@ -1,8 +1,8 @@
 /** Freemius checkout payment configuration — single Premium report option. */
 
-var PREMIUM_PRICE_GBP = 55;
+var PREMIUM_PRICE_GBP = 30;
 var CARD_PRICE_GBP = PREMIUM_PRICE_GBP;
-/** Freemius checkout link for the Premium (£55) report. */
+/** Freemius checkout link for the Premium (£30) report. */
 var FREEMIUS_CHECKOUT_URL = 'https://checkout.freemius.com/product/49351/plan/87153/';
 /** Legacy aliases so older cached payment-flow builds still open checkout. */
 var STRIPE_CARD_URL = FREEMIUS_CHECKOUT_URL;

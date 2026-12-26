@@ -12,7 +12,7 @@
  *   localStorage.setItem('__mockCountry','GB'); location.reload();
  */
 (function () {
-  var BASE_GBP = typeof CARD_PRICE_GBP === 'number' ? CARD_PRICE_GBP : 55;
+  var BASE_GBP = typeof CARD_PRICE_GBP === 'number' ? CARD_PRICE_GBP : 30;
 
   var GEO_APIS = [
     'https://ipapi.co/json/',
